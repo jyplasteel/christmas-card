@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merry Christmas, Dream SZ Office</title>
+<meta name="claude:search" content="An animated Christmas and New Year greeting card with falling snow: red envelope with a gold seal in a teal pine forest; the card shows a lit Christmas tree. Pressing the wax seal cracks it in a burst of gold, the envelope opens and the card slides out with a thank-you message. Also called an e-card, holiday card or season's greetings.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Pinyon+Script&display=swap">
+<style>
+:root{color-scheme:dark;--red:#a51d2c;--gold:#dcb872;--ink:#17332f;
+  --script:"Pinyon Script","Snell Roundhand","Segoe Script",cursive;--serif:"Cormorant Garamond",Garamond,Georgia,serif;
+  --ew:min(84vw,480px);--eh:calc(var(--ew)*.655)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#0f3b39;color:#fff;font:500 19px/1.42 var(--serif);overflow-x:clip}
+#scene,canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#front{z-index:9}
+main{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px 16px;overflow:clip}
+#stage{position:relative;width:min(100%,940px)}
+
+/* card */
+#card{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);min-height:560px;background:#fffdf9;color:var(--ink);border-radius:5px;overflow:hidden;box-shadow:0 24px 60px #04181899;visibility:hidden}
+#art{position:relative;background:linear-gradient(#8a1424,#b32a37);overflow:hidden}
+#art svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#msg{padding:38px 44px 34px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+h1{font:400 clamp(46px,6.4vw,62px)/1 var(--script);color:var(--red);margin:0}
+#msg p{font-size:21.5px;margin:0 0 16px;text-wrap:balance}
+#msg .ny{font-size:23px;font-weight:600;margin:20px 0 18px}
+#msg .to{font-weight:600;font-size:23px}
+#msg .by{margin:10px 0 0}
+#msg .co{font-weight:600;font-size:25px;margin:0}
+@media(max-width:760px){
+  #stage{max-width:420px}
+  #card{grid-template-columns:minmax(0,1fr);min-height:0}
+  #art{height:270px}
+  #msg{padding:26px 22px 26px}
+  body{font-size:18px}#msg p{font-size:19.5px}
+}
+
+/* envelope */
+.env{position:absolute;left:calc(50% - var(--ew)/2);top:calc(50% - var(--eh)/2);width:var(--ew);height:var(--eh);cursor:pointer}
+.env svg{display:block;width:100%;height:100%;overflow:visible}
+#back{z-index:1}#pocket{z-index:3}#flapbox{z-index:4;perspective:1100px}
+#flap{position:absolute;inset:0;transform-origin:50% 0}
+#name{word-spacing:.16em;position:absolute;inset:auto 0 7%;text-align:center;font:400 clamp(22px,6vw,33px)/1.1 var(--script);color:#ffeeda}
+#sealbox{z-index:5}
+#open{position:absolute;left:41%;top:49%;width:18%;height:auto;min-height:0;aspect-ratio:1;padding:0;border-radius:50%;background:none}
+#open svg{position:absolute;inset:0}
+.whole{animation:pulse 2.4s ease-in-out infinite;filter:drop-shadow(0 3px 3px #1a080a77)}
+#open:hover .whole{animation:none;transform:scale(1.1)}
+.half{opacity:0;pointer-events:none}
+#ring{position:absolute;inset:0;border:3px solid #ffe2a0;border-radius:50%;opacity:0;pointer-events:none}
+#hint{position:absolute;inset:0;pointer-events:none;animation:nudge 1.5s ease-in-out infinite}
+@keyframes nudge{50%{transform:translate(2.2%,-1.6%)}}
+@keyframes pulse{50%{transform:scale(1.07)}}
+button{font:600 20px/1 var(--serif);min-height:48px;padding:0 26px;border-radius:30px;cursor:pointer;color:#17332f;background:#fffdf9;border:0}
+button:hover{background:#ffeeda}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#again{visibility:hidden;position:relative;z-index:3;font-size:17px;min-height:44px}
+.done .env,.done #open{visibility:hidden}
+.done #card,.done #again,.go #card{visibility:visible}
+.bulb{animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{50%{opacity:.35}}
+.done #front{z-index:1}
+.still #again{display:none}
+.sway{animation:sway 3.6s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+.fall{animation:fall 14s linear infinite}
+@keyframes fall{to{transform:translateY(350px)}}
+.flick{transform-origin:220px 504px;animation:flick .9s ease-in-out infinite alternate}
+@keyframes flick{40%{transform:scale(1.04,.93)}to{transform:scale(.96,1.07)}}
+.spin{animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bob{animation:bob .7s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-2.5px)}}
+#msg .to{font-size:24px}#msg .co{font-size:20px}@media(max-width:760px){#msg .to{font-size:22px}#msg .co{font-size:18.5px}}
+@media(prefers-reduced-motion:reduce){.bulb,.whole,#hint,.sway,.fall,.flick,.spin,.bob{animation:none}}
+</style>
+</head>
+<body>
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2b30"/><stop offset=".8" stop-color="#4b8a86"/></linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f9f9"/><stop offset="1" stop-color="#bbd3d1"/></linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <g id="stars"></g>
+  <circle cx="1130" cy="150" r="104" fill="#fff" opacity=".07"/><circle cx="1130" cy="150" r="62" fill="#fbf6e6"/>
+  <path d="M0 640Q260 520 560 610T1120 580T1600 620V900H0Z" fill="#6fa19e"/>
+  <g id="far"></g>
+  <path d="M0 720Q340 640 760 715T1600 680V900H0Z" fill="#aac8c6"/>
+  <g id="mid"></g>
+  <path d="M0 810Q420 730 880 805T1600 770V900H0Z" fill="url(#hill)"/>
+  <g id="near"></g>
+</svg>
+<canvas id="behind" aria-hidden="true"></canvas>
+
+<main id="main">
+  <div id="stage">
+    <div class="env" id="back"><svg viewBox="0 0 480 314" preserveAspectRatio="none" aria-hidden="true"><rect width="480" height="314" rx="7" fill="#781923"/></svg></div>
+
+    <article id="card">
+      <div id="art"><svg viewBox="0 0 440 560" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A lit Christmas tree beside a snowy cottage">
+<circle cx="220" cy="225" r="172" fill="#c5434c"/>
+<g id="flecks"></g>
+<path d="M-900 440Q-300 380 60 425T560 405T1400 430V600H-900Z" fill="#f0d4d0"/>
+<g id="small"></g>
+<g><path d="M337 392h64v52h-64z" fill="#7a1420"/><path d="M379 392h22v52h-22z" fill="#5f0d18"/><path d="M386 352h11v24h-11z" fill="#5f0d18"/><path d="M325 396Q345 372 369 354Q393 372 413 396Q369 388 325 396Z" fill="#fff"/><path d="M349 406h15v15h-15z" fill="#ffd98a"/><path d="M383 414h11v30h-11z" fill="#ffd98a"/></g>
+<path d="M-900 480Q-200 430 120 466T520 446T1400 470V600H-900Z" fill="#fff"/>
+<ellipse cx="238" cy="497" rx="112" ry="13" fill="#e3cfcf"/>
+<g id="tree"></g><g id="gf"></g>
+      </svg></div>
+      <div id="msg">
+        <h1>Merry Christmas</h1>
+        <p class="ny">& Happy New Year 2027</p>
+        <p class="to">Dear Dream SZ Office,</p>
+        <p>Thank you for your continued trust, support, and partnership throughout 2026.</p>
+        <p>We truly appreciate every opportunity to work together and look forward to growing even stronger with you in 2027.</p>
+        <p>Wishing you and your family a joyful holiday season and a happy, healthy, and prosperous New Year.</p>
+        <p class="by">Warm regards,</p>
+        <p class="co">JY Plasteel Vina</p>
+      </div>
+    </article>
+
+    <div class="env" id="pocket"><svg viewBox="0 0 480 314" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 7L240 190L0 314Z" fill="#961f2c"/><path d="M480 7L240 190L480 314Z" fill="#8d1e2a"/>
+      <path d="M0 307Q0 314 7 314H473Q480 314 480 307L256 164Q240 154 224 164Z" fill="#b02534"/>
+      <path d="M0 307L224 164Q240 154 256 164L480 307" fill="none" stroke="#c45c67" stroke-width="1.5"/></svg>
+      <div id="name">Dream SZ Office</div></div>
+    <div class="env" id="flapbox"><div id="flap">
+      <svg viewBox="0 0 480 314" preserveAspectRatio="none" aria-hidden="true"><path id="flapfill" d="M7 0H473Q480 0 480 7L258 190Q240 204 222 190L0 7Q0 0 7 0Z" fill="#b63442"/><path d="M0 7L222 190Q240 204 258 190L480 7" fill="none" stroke="#781923" stroke-width="2"/></svg>
+      
+    </div></div>
+    <div class="env" id="sealbox">
+      <svg id="hint" viewBox="0 0 480 314" aria-hidden="true"><g fill="none" stroke="#ffeeda" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M412 92C408 142 362 186 297 191"/><path d="M315 174L295 191L317 205"/></g></svg>
+      <button id="open" aria-label="Press the wax seal to open your card"><span id="ring"></span>
+      <svg class="whole" viewBox="0 0 80 80" aria-hidden="true">
+        <path d="M40 3C52 1 58 9 66 14C76 21 78 31 76 42C76 54 71 63 61 70C52 77 43 78 32 76C20 75 12 68 7 58C1 48 3 37 6 27C10 15 24 4 40 3Z" fill="#bfa063"/>
+        <path d="M39 6C50 4 56 11 64 16C72 23 74 32 72 41C70 52 66 59 57 65C48 71 41 72 31 70C21 68 14 62 10 53C5 45 7 35 10 27C15 15 27 7 39 6Z" fill="#dcb872"/>
+        <circle cx="40" cy="39" r="24" fill="#cdab6a"/><path d="M18 48A24 24 0 0 0 63 45" fill="none" stroke="#eedcb8" stroke-width="2"/>
+        <text x="39" y="49" text-anchor="middle" font-family="Pinyon Script,cursive" font-size="29" fill="#54462b">JY</text></svg></button>
+    </div>
+  </div>
+  <button id="again">Watch it again</button>
+</main>
+<canvas id="front" aria-hidden="true"></canvas>
+
+<script>
+{
+const $=i=>document.getElementById(i), root=document.documentElement, R=(a,b)=>a+Math.random()*(b-a);
+const still=location.search.includes('still');
+const calm=still||matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---- drawing ---- */
+function tree(x,base,h,col,shade,o={}){
+  const n=o.n||4, th=h*.9/(n*.62+.38), step=th*.62, top=base-h;
+  let s=`<path d="M${x-h*.03} ${base-h*.14}h${h*.06}v${h*.14}h${-h*.06}z" fill="${o.trunk||shade}"/>`, lights='';
+  for(let i=n-1;i>=0;i--){
+    const t=top+i*step, b=t+th, w=h*(.13+.24*(i+.4)/n);
+    s+=`<path d="M${x} ${t}C${x-w*.25} ${t+th*.5} ${x-w*.6} ${b-th*.15} ${x-w} ${b}Q${x} ${b+th*.22} ${x+w} ${b}C${x+w*.6} ${b-th*.15} ${x+w*.25} ${t+th*.5} ${x} ${t}Z" fill="${col}"/>`
+      +`<path d="M${x} ${t}C${x+w*.25} ${t+th*.5} ${x+w*.6} ${b-th*.15} ${x+w} ${b}Q${x+w*.5} ${b+th*.11} ${x} ${b+th*.11}Z" fill="${shade}"/>`;
+    if(o.snow&&i<n) s+=`<path d="M${x-w} ${b}Q${x} ${b+th*.22} ${x+w} ${b}Q${x} ${b+th*.08} ${x-w} ${b}Z" fill="${o.snow}"/>`;
+    if(o.lights){
+      const y0=b-th*.2, c=b+th*.16, m=3+i*2;
+      for(let k=0;k<m;k++){const u=(k+.5)/m, px=x+(u*2-1)*w*.72, py=y0+(c-y0)*2*u*(1-u);
+        const f=['#ffe2a0','#fff','#e5484f'][(k+i)%3];
+        lights+=`<g class="bulb" style="animation-delay:${-((k*.7+i*.9)%2.6)}s"><circle cx="${px}" cy="${py}" r="9" fill="${f}" opacity=".22"/><circle cx="${px}" cy="${py}" r="4.2" fill="${f}"/></g>`}
+      s+=lights; lights='';
+    }
+  }
+  if(o.star){let p='';for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,r=i%2?7.5:18;p+=`${x+r*Math.cos(a)},${top+r*Math.sin(a)} `}
+    s+=`<circle cx="${x}" cy="${top}" r="30" fill="#ffe2a0" opacity=".25"/><polygon points="${p}" fill="#ffe2a0"/>`}
+  return s;
+}
+const row=(list,c,d,snow)=>list.map(([x,b,h])=>tree(x,b,h,c,d,{snow})).join('');
+$('stars').innerHTML=Array.from({length:70},()=>`<circle cx="${R(0,1600)}" cy="${R(0,420)}" r="${R(.8,2)}" fill="#fff" opacity="${R(.3,.9)}"/>`).join('');
+$('far').innerHTML=row(Array.from({length:27},(_,i)=>[i*62+R(-14,14),R(625,665),R(90,170)]),'#417d7a','#3a7470');
+$('mid').innerHTML=row([[40,745,300],[190,735,210],[330,720,260],[470,712,170],[610,722,150],[960,735,160],[1110,725,190],[1260,712,270],[1400,712,210],[1545,715,320]],'#1f504e','#174543','#bbd3d1');
+$('near').innerHTML=row([[-10,880,470],[150,862,290],[1460,830,330],[1610,850,520]],'#0f3b39','#0c2f2e','#f6f9f9');
+function flecks(n){$('flecks').innerHTML=Array.from({length:n},()=>`<circle cx="${R(-160,600)}" cy="${R(-40,430)}" r="${R(1,3.2)}" fill="#fff" opacity="${R(.45,.95)}"/>`).join('')}
+function bow(x,y,s,c,d,tails){return `<g transform="translate(${x} ${y}) scale(${s})">${tails?`<path d="M-4 4Q-14 40 -34 66L-20 66L-14 76Q4 44 6 6Z" fill="${c}"/><path d="M4 4Q14 40 34 66L20 66L14 76Q-4 44 -6 6Z" fill="${d}"/>`:''}<path d="M0 0C-16 -30 -52 -34 -50 -8C-49 18 -18 14 0 0Z" fill="${c}"/><path d="M0 0C16 -30 52 -34 50 -8C49 18 18 14 0 0Z" fill="${c}"/><path d="M0 0C-14 -14 -36 -18 -38 -7C-38 5 -16 6 0 0ZM0 0C14 -14 36 -18 38 -7C38 5 16 6 0 0Z" fill="${d}"/><rect x="-8" y="-10" width="16" height="18" rx="5" fill="${c}"/></g>`}
+function wreath(cx,cy,r,lit){const g=['#1c5a4c','#2b7a5f','#144639','#3d8f70'],k=r/142;let s='';
+  for(let l=0;l<4;l++){const m=46;for(let i=0;i<m;i++){const a=(i+l*.27)/m*Math.PI*2,q=r+[-20,20,-7,7][l]*k,side=l%2?1:-1;
+    s+=`<path d="M0 0Q18 -13 50 0Q18 13 0 0Z" fill="${g[(i+l)%4]}" transform="translate(${cx+q*Math.cos(a)} ${cy+q*Math.sin(a)}) rotate(${a*180/Math.PI+90-side*(24+(i%3)*9)}) scale(${k})"/>`}}
+  for(let i=0;i<13;i++){const a=(i+.5)/13*Math.PI*2+Math.PI/2,x=cx+(r+(i%2?9:-9)*k)*Math.cos(a),y=cy+(r+(i%2?9:-9)*k)*Math.sin(a);
+    s+=[[0,0],[13,5],[4,13]].map(([u,v])=>`<circle cx="${x+u*k}" cy="${y+v*k}" r="${7.5*k}" fill="#c22f38"/><circle cx="${x+(u-2)*k}" cy="${y+(v-2.5)*k}" r="${2*k}" fill="#fff" opacity=".8"/>`).join('');
+    if(lit){const b=a+Math.PI/13;s+=`<g class="bulb" style="animation-delay:${-(i*.8)%2.6}s"><circle cx="${cx+r*Math.cos(b)}" cy="${cy+r*Math.sin(b)}" r="11" fill="#ffe2a0" opacity=".3"/><circle cx="${cx+r*Math.cos(b)}" cy="${cy+r*Math.sin(b)}" r="5" fill="#ffe9b8"/></g>`}}
+  return s}
+let gid=0;
+function gift(x,y,w,h,c,d,rb,kind){const id='g'+gid++,lh=h*.24,t=y-h,rw=w*.15;let p='';
+  if(kind)for(let r=0,py=t+lh+9;py<y;py+=17,r++){if(kind=='lines'){p+=`<path d="M${x} ${py}H${x+w}" stroke="#fff" stroke-width="3" opacity=".25"/>`;continue}
+    for(let px=x+(r%2?18:8);px<x+w;px+=20)p+=kind=='dots'?`<circle cx="${px}" cy="${py}" r="2.8" fill="#fff" opacity=".55"/>`:`<path d="M${px-4} ${py}h8M${px} ${py-4}v8" stroke="${rb}" stroke-width="2" opacity=".55"/>`}
+  return `<clipPath id="${id}"><path d="M${x} ${t+lh}h${w}v${h-lh}h${-w}z"/></clipPath><path d="M${x} ${t+lh}h${w}v${h-lh}h${-w}z" fill="${c}"/><g clip-path="url(#${id})">${p}</g><path d="M${x+w*.74} ${t+lh}h${w*.26}v${h-lh}h${-w*.26}z" fill="${d}" opacity=".75"/><path d="M${x+w/2-rw/2} ${t+lh}h${rw}v${h-lh}h${-rw}z" fill="${rb}"/><path d="M${x-w*.04} ${t}h${w*1.08}v${lh}h${-w*1.08}z" fill="${c}"/><path d="M${x+w*.74} ${t}h${w*.3}v${lh}h${-w*.3}z" fill="${d}" opacity=".75"/><path d="M${x-w*.04} ${t+lh}h${w*1.08}v4h${-w*1.08}z" fill="#000" opacity=".16"/><path d="M${x+w/2-rw/2} ${t}h${rw}v${lh}h${-rw}z" fill="${rb}"/>`+bow(x+w/2,t+1,w/150,rb,d)}
+flecks(75);
+$('small').innerHTML=row([[-190,440,190],[-110,440,150],[28,440,170],[82,436,120],[430,430,150],[540,432,190]],'#6d1220','#5c0d19','#fff');
+$('tree').innerHTML=tree(220,500,400,'#1c5a4c','#144639',{n:5,snow:'#fff',lights:1,star:1,trunk:'#4a2417'});
+$('gf').innerHTML=gift(98,508,54,44,'#fff2dc','#e0cba8','#a51d2c')+gift(284,508,44,36,'#dcb872','#bd9550','#fff');
+
+/* ---- snow ---- */
+const layers=[$('behind'),$('front')].map((c,i)=>({c,g:c.getContext('2d'),front:i,f:[]}));
+let W,H,wind=0,aim=0;
+function flake(front,y){return{x:R(-40,W+40),y:y??R(0,H),r:front?R(2,4.6):R(.8,2.9),v:front?R(46,80):R(16,46),p:R(0,6.3),a:front?R(.5,.85):R(.45,.95)}}
+function size(){
+  W=innerWidth;H=innerHeight;const d=Math.min(devicePixelRatio||1,2);
+  for(const l of layers){l.c.width=W*d;l.c.height=H*d;l.g.setTransform(d,0,0,d,0,0);
+    const n=Math.min(l.front?34:230,Math.round(W*H/(l.front?28000:4300)));l.f=Array.from({length:n},()=>flake(l.front))}
+  paint(0);
+}
+function paint(dt){
+  wind+=(aim-wind)*Math.min(1,dt*1.5);
+  for(const l of layers){const g=l.g;g.clearRect(0,0,W,H);g.fillStyle='#fff';
+    l.f=l.f.filter(s=>!(s.life<=0));
+    for(const s of l.f){
+      if(s.life){s.life-=dt;s.x+=s.vx*dt;s.y+=s.vy*dt;s.vy+=170*dt;s.vx*=1-dt}
+      else{s.p+=dt;s.y+=s.v*dt;s.x+=(Math.sin(s.p)*12+wind*s.r)*dt;
+        if(s.y>H+8)Object.assign(s,flake(l.front,-8));if(s.x<-50)s.x=W+40;if(s.x>W+50)s.x=-40}
+      g.fillStyle=s.col||'#fff';g.globalAlpha=s.life?Math.min(s.a,Math.max(0,s.life)):s.a;g.beginPath();g.arc(s.x,s.y,s.r,0,6.3);g.fill();
+    }}
+}
+let last=0;
+function tick(t){paint(Math.min(.05,(t-last)/1000));last=t;requestAnimationFrame(tick)}
+addEventListener('resize',size);
+addEventListener('pointermove',e=>aim=(e.clientX/W-.5)*34);
+size(); if(!calm)requestAnimationFrame(tick);
+function burst(){const b=$('back').getBoundingClientRect();
+  for(let i=0;i<80;i++)layers[1].f.push({x:b.left+b.width*R(.2,.8),y:b.top+b.height*.25,r:R(1.2,3.6),vx:R(-190,190),vy:R(-330,-90),life:R(1.2,2.4),a:.95})}
+
+function crumbs(){const b=$('open').getBoundingClientRect();
+  for(let i=0;i<55;i++){const a=R(0,6.3),v=R(60,300);layers[1].f.push({x:b.left+b.width/2+Math.cos(a)*b.width*.25,y:b.top+b.height/2+Math.sin(a)*b.height*.25,r:R(1,3.8),vx:Math.cos(a)*v,vy:Math.sin(a)*v-90,life:R(.7,1.7),a:1,col:['#dcb872','#eedcb8','#dcb872','#fff3cf'][i%4]})}}
+
+/* ---- opening ---- */
+/* the seal breaks along this jagged line */
+const whole=document.querySelector('.whole'), jag='56% 0,46% 18%,57% 34%,43% 52%,55% 68%,45% 84%,52% 100%';
+const halves=[`polygon(0 0,${jag},0 100%)`,`polygon(100% 0,${jag},100% 100%)`].map(p=>{const h=whole.cloneNode(true);h.setAttribute('class','half');h.style.clipPath=p;whole.after(h);return h});
+const stage=$('stage'),card=$('card'),flap=$('flap'),box=$('flapbox'),envs=[...document.querySelectorAll('.env')];
+let busy=false,anims=[];
+const play=(el,k,o)=>{const a=el.animate(k,{fill:'forwards',...o});anims.push(a);return a.finished};
+function finish(){root.className=still?'still done':'done';anims.forEach(a=>a.cancel());anims=[];card.style.zIndex='';busy=false}
+async function open(){
+  if(busy||root.classList.contains('done'))return;
+  if(calm){finish();return}
+  busy=true;
+  const w=card.offsetWidth,h=card.offsetHeight,ew=box.offsetWidth,eh=box.offsetHeight,turn=h>w;
+  const k=turn?Math.min(ew*.92/h,eh*.9/w):Math.min(ew*.92/w,eh*.9/h), rot=turn?-90:0;
+  const at=(y,s,r)=>`translateY(${y}px) rotate(${r}deg) scale(${s})`;
+  const b=box.getBoundingClientRect(), lift=eh*.86, up=Math.max(0,Math.min(lift,b.top+eh/2-(turn?w:h)*k/2-14)), down=lift-up;
+  play($('hint'),[{opacity:1},{opacity:0}],{duration:200});
+  await play(whole,[{transform:'scale(1)'},{transform:'scale(.84)'}],{duration:190,easing:'ease-out'});
+  play(whole,[{opacity:0},{opacity:0}],{duration:1});
+  play($('ring'),[{opacity:.9,transform:'scale(.7)'},{opacity:0,transform:'scale(3.4)'}],{duration:750,easing:'ease-out'});
+  halves.forEach((h,i)=>{const d=i?1:-1;play(h,[{opacity:1,transform:'scale(.84)'},{opacity:1,transform:`translate(${d*9}%,-3%) rotate(${d*7}deg)`,offset:.28,easing:'cubic-bezier(.5,0,.9,.6)'},{opacity:1,offset:.75},{opacity:0,transform:`translate(${d*75}%,${eh*.75}px) rotate(${d*95}deg)`}],{duration:1100})});
+  crumbs();
+  await new Promise(r=>setTimeout(r,330));
+  root.className='go';
+  play(card,[{transform:at(0,k,rot)},{transform:at(0,k,rot)}],{duration:1});
+  play($('flapfill'),[{fill:'#b63442'},{fill:'#8d1e2a',offset:.5},{fill:'#f0dab0',offset:.501},{fill:'#f0dab0'}],{duration:850,easing:'ease-in-out'});
+  await play(flap,[{transform:'rotateX(0)'},{transform:'rotateX(180deg)'}],{duration:850,easing:'ease-in-out'});
+  box.style.zIndex=1; burst();
+  envs.forEach(e=>play(e,[{transform:'none'},{transform:`translateY(${down}px)`}],{duration:950,easing:'cubic-bezier(.3,.1,.2,1)'}));
+  await play(card,[{transform:at(0,k,rot)},{transform:at(-up,k,rot)}],{duration:950,easing:'cubic-bezier(.3,.1,.2,1)'});
+  card.style.zIndex=6;
+  envs.forEach(e=>play(e,[{transform:`translateY(${down}px)`},{transform:`translateY(${innerHeight}px)`}],{duration:900,easing:'cubic-bezier(.6,0,.9,.5)'}));
+  await play(card,[{transform:at(-up,k,rot)},{transform:at(0,1,0)}],{duration:1200,easing:'cubic-bezier(.3,.8,.25,1)'});
+  finish(); $('again').focus({preventScroll:true});
+}
+function reset(){root.className='';box.style.zIndex='';scrollTo(0,0);$('open').focus({preventScroll:true})}
+envs.forEach(e=>e.addEventListener('click',open));
+$('again').addEventListener('click',reset);
+if(still)finish();
+}
+</script>
+</body>
+</html>
